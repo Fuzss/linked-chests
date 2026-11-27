@@ -1,10 +1,10 @@
 package fuzs.linkedchests.common.world.level.block;
 
 import com.google.common.collect.Maps;
+import com.mojang.math.OctahedralGroup;
 import fuzs.linkedchests.common.init.ModRegistry;
 import fuzs.linkedchests.common.world.level.block.entity.DyeChannel;
 import fuzs.linkedchests.common.world.level.block.entity.LinkedChestBlockEntity;
-import fuzs.puzzleslib.common.api.util.v1.ShapesHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,16 +40,20 @@ import java.util.Map;
 import java.util.function.Function;
 
 public class LinkedChestBlock extends EnderChestBlock implements HighlightShapeProvider {
-    static final VoxelShape SHAPE = Block.column(14.0, 0.0, 14.0);
-    static final VoxelShape LEFT_BUTTON_SHAPE = Block.box(4.0, 14.0, 6.0, 6.0, 15.0, 10.0);
-    static final Map<Direction, VoxelShape> LEFT_BUTTON_SHAPES = ShapesHelper.rotateHorizontally(LEFT_BUTTON_SHAPE);
-    static final VoxelShape MIDDLE_BUTTON_SHAPE = Block.box(7.0, 14.0, 6.0, 9.0, 15.0, 10.0);
-    static final Map<Direction, VoxelShape> MIDDLE_BUTTON_SHAPES = ShapesHelper.rotateHorizontally(MIDDLE_BUTTON_SHAPE);
-    static final VoxelShape RIGHT_BUTTON_SHAPE = Block.box(10.0, 14.0, 6.0, 12.0, 15.0, 10.0);
-    static final Map<Direction, VoxelShape> RIGHT_BUTTON_SHAPES = ShapesHelper.rotateHorizontally(RIGHT_BUTTON_SHAPE);
-    static final VoxelShape LATCH_SHAPE = Block.box(7.0, 7.0, 15.0, 9.0, 11.0, 16.0);
-    static final Map<Direction, VoxelShape> LATCH_SHAPES = ShapesHelper.rotateHorizontally(LATCH_SHAPE);
-    static final Map<Direction, VoxelShape> SHAPES = Direction.Plane.HORIZONTAL.stream()
+    private static final VoxelShape SHAPE = Block.column(14.0, 0.0, 14.0);
+    private static final VoxelShape LEFT_BUTTON_SHAPE = Block.box(4.0, 14.0, 6.0, 6.0, 15.0, 10.0);
+    private static final Map<Direction, VoxelShape> LEFT_BUTTON_SHAPES = Shapes.rotateHorizontal(LEFT_BUTTON_SHAPE,
+            OctahedralGroup.BLOCK_ROT_Y_180);
+    private static final VoxelShape MIDDLE_BUTTON_SHAPE = Block.box(7.0, 14.0, 6.0, 9.0, 15.0, 10.0);
+    private static final Map<Direction, VoxelShape> MIDDLE_BUTTON_SHAPES = Shapes.rotateHorizontal(MIDDLE_BUTTON_SHAPE,
+            OctahedralGroup.BLOCK_ROT_Y_180);
+    private static final VoxelShape RIGHT_BUTTON_SHAPE = Block.box(10.0, 14.0, 6.0, 12.0, 15.0, 10.0);
+    private static final Map<Direction, VoxelShape> RIGHT_BUTTON_SHAPES = Shapes.rotateHorizontal(RIGHT_BUTTON_SHAPE,
+            OctahedralGroup.BLOCK_ROT_Y_180);
+    private static final VoxelShape LATCH_SHAPE = Block.box(7.0, 7.0, 15.0, 9.0, 11.0, 16.0);
+    private static final Map<Direction, VoxelShape> LATCH_SHAPES = Shapes.rotateHorizontal(LATCH_SHAPE,
+            OctahedralGroup.BLOCK_ROT_Y_180);
+    private static final Map<Direction, VoxelShape> SHAPES = Direction.Plane.HORIZONTAL.stream()
             .collect(Maps.<Direction, Direction, VoxelShape>toImmutableEnumMap(Function.identity(),
                     (Direction direction) -> {
                         return Shapes.or(SHAPE,
