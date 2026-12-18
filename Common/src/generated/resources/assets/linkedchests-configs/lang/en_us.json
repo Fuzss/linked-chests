@@ -1,0 +1,11 @@
+{
+  "linkedchests.configuration.inventory_rows": "Inventory Rows",
+  "linkedchests.configuration.inventory_rows.button": "Edit",
+  "linkedchests.configuration.inventory_rows.tooltip": "§eAmount of inventory slot rows on a general storage channel.§r\n§6Default Value: 3§r\n§eValue Range: 1 ~ 9§r",
+  "linkedchests.configuration.personal_inventory_rows": "Personal Inventory Rows",
+  "linkedchests.configuration.personal_inventory_rows.button": "Edit",
+  "linkedchests.configuration.personal_inventory_rows.tooltip": "§eAmount of inventory slot rows on a personal storage channel.§r\n§6Default Value: 6§r\n§eValue Range: 1 ~ 9§r",
+  "linkedchests.configuration.section.linkedchests.server.toml": "%s Server Settings",
+  "linkedchests.configuration.section.linkedchests.server.toml.title": "%s Server Configuration",
+  "linkedchests.configuration.title": "%s Configuration"
+}
