@@ -3,6 +3,7 @@ package fuzs.linkedchests.common.world.level.block;
 import com.google.common.collect.Maps;
 import com.mojang.math.OctahedralGroup;
 import fuzs.linkedchests.common.init.ModRegistry;
+import fuzs.linkedchests.common.init.ModTags;
 import fuzs.linkedchests.common.world.level.block.entity.DyeChannel;
 import fuzs.linkedchests.common.world.level.block.entity.LinkedChestBlockEntity;
 import net.minecraft.ChatFormatting;
@@ -111,7 +112,7 @@ public class LinkedChestBlock extends EnderChestBlock implements HighlightShapeP
             DyeChannel dyeChannel = blockEntity.getDyeChannel();
             Direction direction = blockState.getValue(FACING);
             Vec3 hitVector = hitResult.getLocation().subtract(blockPos.getX(), blockPos.getY(), blockPos.getZ());
-            if (itemInHand.is(ModRegistry.DYE_CHANNEL_COLOR_PROVIDERS_ITEM_TAG)) {
+            if (itemInHand.is(ModTags.Items.DYE_CHANNEL_COLOR_PROVIDERS_ITEM_TAG)) {
                 DyeColor dyeColor = DyeChannel.getDyeColor(itemInHand);
                 DyeChannel newDyeChannel = dyeChannel;
                 if (LEFT_BUTTON_SHAPES.get(direction).bounds().inflate(0.001).contains(hitVector)) {
@@ -157,7 +158,7 @@ public class LinkedChestBlock extends EnderChestBlock implements HighlightShapeP
 
                         return InteractionResult.SUCCESS;
                     }
-                } else if (itemInHand.is(ModRegistry.PERSONAL_CHANNEL_PROVIDERS_ITEM_TAG)) {
+                } else if (itemInHand.is(ModTags.Items.PERSONAL_CHANNEL_PROVIDERS_ITEM_TAG)) {
                     if (!level.isClientSide()) {
                         blockEntity.setDyeChannel(dyeChannel.withUUID(player.getUUID()));
                         level.playSound(null,

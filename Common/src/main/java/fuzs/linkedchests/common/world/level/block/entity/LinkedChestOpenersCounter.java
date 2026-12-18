@@ -1,7 +1,6 @@
 package fuzs.linkedchests.common.world.level.block.entity;
 
 import fuzs.linkedchests.common.network.ClientboundUpdateLidControllerMessage;
-import fuzs.puzzleslib.common.api.container.v1.ListBackedContainer;
 import fuzs.puzzleslib.common.api.network.v4.MessageSender;
 import fuzs.puzzleslib.common.api.network.v4.PlayerSet;
 import net.minecraft.core.BlockPos;
@@ -14,6 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.ListBackedContainer;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 import java.util.List;
@@ -41,7 +41,7 @@ public class LinkedChestOpenersCounter {
     protected boolean isOwnContainer(Player player) {
         return player.containerMenu instanceof ChestMenu chestMenu
                 && chestMenu.getContainer() instanceof ListBackedContainer container && this.containerChecker.test(
-                container.getContainerItems());
+                container.getItems());
     }
 
     public void incrementOpeners(DyeChannel dyeChannel, ServerPlayer serverPlayer) {

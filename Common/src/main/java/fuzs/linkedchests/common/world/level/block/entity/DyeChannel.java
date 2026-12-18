@@ -9,6 +9,7 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -88,9 +89,9 @@ public record DyeChannel(DyeColor leftColor, DyeColor middleColor, DyeColor righ
 
     public int[] dyeColors() {
         return new int[]{
-                this.leftColor.getTextureDiffuseColor(),
-                this.middleColor.getTextureDiffuseColor(),
-                this.rightColor.getTextureDiffuseColor()
+                CommonColors.TEXTURE_TINT_COLORS.pick(this.leftColor),
+                CommonColors.TEXTURE_TINT_COLORS.pick(this.middleColor),
+                CommonColors.TEXTURE_TINT_COLORS.pick(this.rightColor)
         };
     }
 

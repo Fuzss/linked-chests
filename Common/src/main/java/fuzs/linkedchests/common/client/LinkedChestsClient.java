@@ -1,6 +1,5 @@
 package fuzs.linkedchests.common.client;
 
-import fuzs.linkedchests.common.LinkedChests;
 import fuzs.linkedchests.common.client.color.item.DyeChannelTintSource;
 import fuzs.linkedchests.common.client.handler.DyeChannelLidController;
 import fuzs.linkedchests.common.client.model.LinkedChestModel;
@@ -20,6 +19,7 @@ import fuzs.puzzleslib.common.api.client.event.v1.entity.player.ClientPlayerNetw
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.ExtractBlockOutlineCallback;
 import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.ItemTooltipRegistry;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResultHolder;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.BuiltInBlockModels;
@@ -67,19 +67,17 @@ public class LinkedChestsClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterItemModels(ItemModelsContext context) {
-        context.registerItemTintSource(LinkedChests.id("dye_channel"), DyeChannelTintSource.MAP_CODEC);
-        context.registerConditionalItemModelProperty(LinkedChests.id("linked_pouch/open"),
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.register(ClientRegistries.ITEM_TINT_SOURCE_TYPE, "dye_channel", DyeChannelTintSource.MAP_CODEC);
+        context.register(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, "linked_pouch/open",
                 LinkedPouchOpenModelProperty.MAP_CODEC);
-        context.registerConditionalItemModelProperty(LinkedChests.id("linked_pouch/personal"),
+        context.register(ClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, "linked_pouch/personal",
                 LinkedPouchPersonalModelProperty.MAP_CODEC);
-        context.registerSpecialModelRenderer(LinkedChests.id("linked_chest"),
+        context.register(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, "linked_chest",
                 LinkedChestSpecialRenderer.Unbaked.MAP_CODEC);
-    }
-
-    @Override
-    public void onRegisterMenuScreens(MenuScreensContext context) {
-        context.registerMenuScreen(ModRegistry.LINKED_STORAGE_MENU_TYPE.value(), ContainerScreen::new);
+        context.registerMenuScreen(ModRegistry.LINKED_STORAGE_MENU_TYPE, ContainerScreen::new);
+        context.registerBlockEntityRenderer(ModRegistry.LINKED_CHEST_BLOCK_ENTITY,
+                LinkedChestBlockEntityRenderer::new);
     }
 
     @Override
@@ -94,12 +92,6 @@ public class LinkedChestsClient implements ClientModConstructor {
                 LinkedChestModel::createMiddleButtonLayer);
         context.registerLayerDefinition(ModModelLayers.LINKED_CHEST_MODEL_LAYERS.rightButton(),
                 LinkedChestModel::createRightButtonLayer);
-    }
-
-    @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModRegistry.LINKED_CHEST_BLOCK_ENTITY.value(),
-                LinkedChestBlockEntityRenderer::new);
     }
 
     @Override

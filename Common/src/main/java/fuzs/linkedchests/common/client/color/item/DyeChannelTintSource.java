@@ -10,6 +10,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.MapColor;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Locale;
@@ -50,7 +51,7 @@ public record DyeChannelTintSource(DyeSlot dyeSlot) implements ItemTintSource {
         }
 
         public int getColor(DyeChannel dyeChannel) {
-            return ARGB.opaque(this.colorGetter.apply(dyeChannel).getMapColor().col);
+            return ARGB.opaque(MapColor.DYE_TO_DEFAULT_COLOR.pick(this.colorGetter.apply(dyeChannel)).col);
         }
     }
 }

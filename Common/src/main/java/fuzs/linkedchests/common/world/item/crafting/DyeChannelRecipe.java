@@ -2,6 +2,7 @@ package fuzs.linkedchests.common.world.item.crafting;
 
 import com.mojang.serialization.MapCodec;
 import fuzs.linkedchests.common.init.ModRegistry;
+import fuzs.linkedchests.common.init.ModTags;
 import fuzs.linkedchests.common.world.level.block.entity.DyeChannel;
 import it.unimi.dsi.fastutil.ints.IntArraySet;
 import it.unimi.dsi.fastutil.ints.IntSet;
@@ -85,7 +86,7 @@ public final class DyeChannelRecipe extends CustomRecipe {
         for (int i = 0; i < 3; i++, posX++) {
             if (posX >= 0 && posX < craftingInput.width() && posY >= 0 && posY < craftingInput.height()) {
                 ItemStack itemStack = craftingInput.getItem(posX, posY);
-                if (itemStack.is(ModRegistry.DYE_CHANNEL_COLOR_PROVIDERS_ITEM_TAG)) {
+                if (itemStack.is(ModTags.Items.DYE_CHANNEL_COLOR_PROVIDERS_ITEM_TAG)) {
                     consumer.accept(DyeChannel.getDyeColor(itemStack), i);
                     dyeItems.add(new PositionedItem(itemStack, posX, posY));
                 }

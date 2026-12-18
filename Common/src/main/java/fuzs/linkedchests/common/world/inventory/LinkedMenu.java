@@ -8,6 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ChestMenu;
 
@@ -24,7 +25,7 @@ public class LinkedMenu extends ChestMenu {
                 container,
                 container.getContainerSize() / 9);
         if (isOpenedFromPouch) {
-            ContainerMenuHelper.setSelectedSlotLocked(this);
+            ContainerMenuHelper.setSlotLocked(this, EquipmentSlot.MAINHAND);
         }
     }
 

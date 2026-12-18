@@ -4,10 +4,9 @@ import fuzs.linkedchests.common.LinkedChests;
 import fuzs.linkedchests.common.client.handler.DyeChannelLidController;
 import fuzs.linkedchests.common.init.ModRegistry;
 import fuzs.linkedchests.common.world.inventory.LinkedMenu;
-import fuzs.puzzleslib.common.api.container.v1.ListBackedContainer;
 import fuzs.puzzleslib.common.api.container.v1.MenuProviderWithData;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -25,6 +24,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.LidBlockEntity;
+import net.minecraft.world.level.block.entity.ListBackedContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -106,7 +106,7 @@ public class LinkedChestBlockEntity extends BlockEntity implements ListBackedCon
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 
@@ -148,7 +148,7 @@ public class LinkedChestBlockEntity extends BlockEntity implements ListBackedCon
     }
 
     @Override
-    public NonNullList<ItemStack> getContainerItems() {
+    public NonNullList<ItemStack> getItems() {
         return this.getStorage().items();
     }
 
