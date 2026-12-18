@@ -6,6 +6,7 @@ import fuzs.linkedchests.common.init.ModRegistry;
 import fuzs.linkedchests.common.world.inventory.LinkedMenu;
 import fuzs.puzzleslib.common.api.container.v1.MenuProviderWithData;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
@@ -22,6 +23,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.LidBlockEntity;
 import net.minecraft.world.level.block.entity.ListBackedContainer;
@@ -81,7 +84,7 @@ public class LinkedChestBlockEntity extends BlockEntity implements ListBackedCon
         ItemStack itemStack = this.latchItem;
         this.latchItem = ItemStack.EMPTY;
         this.setChanged();
-        return itemStack;
+        return itemStack.copy();
     }
 
     private DyeChannelStorage getStorage() {
@@ -117,7 +120,11 @@ public class LinkedChestBlockEntity extends BlockEntity implements ListBackedCon
 
     @Override
     public void preRemoveSideEffects(BlockPos blockPos, BlockState blockState) {
-        // NO-OP
+        ItemStack item = this.removeLatchItem();
+        if (!item.isEmpty() && this.hasLevel()) {
+            Direction direction = blockState.getValue(LecternBlock.FACING);
+            Block.popResourceFromFace(this.getLevel(), blockPos, direction, item);
+        }
     }
 
     @Override
@@ -176,7 +183,7 @@ public class LinkedChestBlockEntity extends BlockEntity implements ListBackedCon
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
-        components.set(ModRegistry.DYE_CHANNEL_DATA_COMPONENT_TYPE.value(), this.dyeChannel);
+        components.set(ModRegistry.DYE_CHANNEL_DATA_COMPONENT_TYPE.value(), this.dyeChannel.withUUID(null));
     }
 
     @Override

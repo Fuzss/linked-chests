@@ -191,7 +191,7 @@ public class LinkedChestBlock extends EnderChestBlock implements HighlightShapeP
     protected ItemStack getCloneItemStack(LevelReader level, BlockPos blockPos, BlockState blockState, boolean includeData) {
         ItemStack itemStack = super.getCloneItemStack(level, blockPos, blockState, includeData);
         if (level.getBlockEntity(blockPos) instanceof LinkedChestBlockEntity blockEntity) {
-            itemStack.set(ModRegistry.DYE_CHANNEL_DATA_COMPONENT_TYPE.value(), blockEntity.getDyeChannel());
+            itemStack.set(ModRegistry.DYE_CHANNEL_DATA_COMPONENT_TYPE.value(), blockEntity.getDyeChannel().withUUID(null));
         }
 
         return itemStack;
