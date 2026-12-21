@@ -1,4 +1,4 @@
-// 26.4	2026-12-18T12:36:45.595599	linkedchests-global/Registries for Reloadable (linkedchests[1]): [linkedchests]
+// 26.4.1	2026-12-21T01:55:37.733616	linkedchests-global/Registries for Reloadable (linkedchests[1]): [linkedchests]
 babc77f5dd614eaa0fea18287bbbfdf9b565f765 data/linkedchests/advancement/recipes/decorations/linked_chest.json
 411be0726917dea24600c1dd38faea15bd393615 data/linkedchests/advancement/recipes/decorations/linked_pouch.json
 2ecb582342b0cccdf3f9f71ddff796a1d6cae335 data/linkedchests/loot_table/blocks/linked_chest.json
